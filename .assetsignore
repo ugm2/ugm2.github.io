@@ -1,0 +1,14 @@
+.git
+.gitignore
+.assetsignore
+.nojekyll
+.prettierrc.json
+.wrangler
+.claude
+.playwright-mcp
+node_modules
+wrangler.jsonc
+README.md
+LICENSE
+redesign
+tools

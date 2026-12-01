@@ -1,13 +1,25 @@
-# ugm2.github.io
+# unaigaray.com
 
-Unai Garay Maestre's personal website — [ugm2.github.io](https://ugm2.github.io/).
+Unai Garay Maestre's freelance website — [unaigaray.com](https://unaigaray.com/).
 
 A three-ink risograph print: fluorescent pink, yellow and hunter green on warm
 cream. The portrait is re-printed live in WebGL and follows the cursor, and the
 career section is a small printed 3D road with one landmark per company.
 
-Static HTML, CSS and vanilla JS. No build step and no framework. GitHub Pages
-serves it straight from `main` at the repository root.
+Static HTML, CSS and vanilla JS. No build step and no framework.
+
+## Hosting
+
+Cloudflare serves the repository root as a static-assets Worker on
+`unaigaray.com` and `www.unaigaray.com` (see `wrangler.jsonc`; `.assetsignore`
+keeps repo-only files off the site). Deploy from a clean checkout:
+
+```
+npx wrangler deploy
+```
+
+GitHub Pages now serves the `gh-pages` branch, a two-file redirect: every
+`ugm2.github.io/<path>` lands on `unaigaray.com/<path>`.
 
 ## Preview locally
 
@@ -25,7 +37,8 @@ Google Fonts and three.js.
 index.html              the whole page
 404.html                not-found page (absolute asset paths, served at any depth)
 robots.txt, sitemap.xml
-.nojekyll               skip the Pages Jekyll step; nothing here needs Liquid
+wrangler.jsonc          Cloudflare Worker config (static assets, custom domains)
+.assetsignore           repo-only files Cloudflare never uploads
 assets/css/site.css     tokens, riso print treatments, layout, mobile
 assets/js/main.js       sound, nav + scroll-spy, stickers, road journey, previews
 assets/js/print.js      the portrait's three-plate riso shader (raw WebGL2)
@@ -51,5 +64,5 @@ npm install --no-save sharp && node tools/optimize-images.mjs
 ## Social card
 
 `assets/css/images/og-card.jpg` (1200x630) is the Open Graph / Twitter card. It
-is a static image rendered from the live portrait print; regenerate it by hand if
+is a static image built on the live portrait print; regenerate it by hand if
 the headline changes.

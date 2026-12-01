@@ -1,0 +1,18 @@
+// unaigaray.com: a static-assets-only Worker (no server code) serving this repo's root.
+// Deploy: npx wrangler deploy   (files listed in .assetsignore are never uploaded)
+{
+	"$schema": "https://unpkg.com/wrangler@4.103.0/config-schema.json",
+	"name": "unaigaray",
+	"account_id": "8031ea326912e74b54a43f8ab5dd707b",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": ".",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+	},
+	"routes": [
+		{ "pattern": "unaigaray.com", "custom_domain": true },
+		{ "pattern": "www.unaigaray.com", "custom_domain": true },
+	],
+	"workers_dev": false,
+}

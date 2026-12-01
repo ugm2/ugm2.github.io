@@ -135,3 +135,6 @@ dmypy.json
 # Tooling scratch
 .playwright-mcp/
 node_modules/
+
+# Cloudflare
+.wrangler/
