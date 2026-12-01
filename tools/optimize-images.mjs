@@ -87,6 +87,20 @@ await make("grocery_classifier.png", "tile-grocery.webp", {
   q: 76,
   flatten: true,
 });
+await make("memento.png", "tile-memento.webp", {
+  w: 800,
+  h: 800,
+  fit: "cover",
+  q: 76,
+  flatten: true,
+});
+await make("diala.png", "tile-diala.webp", {
+  w: 800,
+  h: 800,
+  fit: "cover",
+  q: 76,
+  flatten: true,
+});
 await make("marca-tu-ritmo-main.jpg", "tile-fitness.webp", {
   w: 800,
   h: 800,
