@@ -94,7 +94,7 @@ await make("memento.png", "tile-memento.webp", {
   q: 76,
   flatten: true,
 });
-await make("diala.png", "tile-diala.webp", {
+await make("dekapad.png", "tile-dekapad.webp", {
   w: 800,
   h: 800,
   fit: "cover",
