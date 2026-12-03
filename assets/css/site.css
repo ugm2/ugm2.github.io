@@ -3718,3 +3718,116 @@ a.avail:hover .ic {
 	border-radius: 999px;
 	font: 600 0.8125rem/1.1 var(--hand);
 }
+
+/* project logos, right of the name: a slight tilt at rest, lift + pink pass on hover, animated by main.js */
+.p-lg {
+	display: inline-block;
+	width: 0.86em;
+	height: 0.86em;
+	margin-left: 0.1em;
+	vertical-align: -0.09em;
+	rotate: -7deg;
+	cursor: pointer;
+	transition:
+		rotate 0.6s var(--spring),
+		translate 0.6s var(--spring);
+}
+.p-lg .lg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	filter: drop-shadow(0.02em 0.045em 0.05em rgb(60 30 10 / 0.3));
+	transition: filter 0.45s var(--ease);
+}
+.proj.on .p-lg,
+.proj:focus-within .p-lg {
+	rotate: 4deg;
+	translate: 0 -0.06em;
+}
+.proj.on .p-lg .lg,
+.proj:focus-within .p-lg .lg {
+	filter: drop-shadow(0.04em 0.035em 0 var(--pink));
+}
+@media (hover: hover) {
+	.proj:hover .p-lg {
+		rotate: 4deg;
+		translate: 0 -0.06em;
+	}
+	.proj:hover .p-lg .lg {
+		filter: drop-shadow(0.04em 0.035em 0 var(--pink));
+	}
+}
+.lg .mm-slot {
+	fill: rgb(90 58 31 / 0.16);
+}
+.lg.pop {
+	animation: lg-pop 0.9s var(--ease);
+}
+@keyframes lg-pop {
+	14% {
+		scale: 1.07;
+	}
+	45% {
+		scale: 0.985;
+	}
+	70% {
+		scale: 1.01;
+	}
+}
+.lg-guexit g {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.lg-guexit.play .gx-cy {
+	animation: gx-cy 0.95s var(--ease);
+}
+.lg-guexit.play .gx-ye {
+	animation: gx-ye 0.95s var(--ease);
+}
+.lg-guexit.play .gx-pk {
+	animation: gx-pk 0.95s var(--ease);
+}
+.lg-guexit.play .gx-g {
+	animation: gx-g 1s var(--ease);
+}
+@keyframes gx-cy {
+	32% {
+		transform: translate(26px, 2px) rotate(16deg);
+	}
+	62% {
+		transform: translate(-3px, 0) rotate(-2deg);
+	}
+}
+@keyframes gx-ye {
+	28% {
+		transform: translate(6px, -26px) rotate(-8deg);
+	}
+	60% {
+		transform: translate(0, 3px) rotate(1deg);
+	}
+}
+@keyframes gx-pk {
+	34% {
+		transform: translate(-26px, 6px) rotate(-17deg);
+	}
+	64% {
+		transform: translate(3px, 0) rotate(2deg);
+	}
+}
+@keyframes gx-g {
+	22% {
+		transform: scale(1.16) rotate(-9deg);
+	}
+	46% {
+		transform: scale(0.96) rotate(6deg);
+	}
+	70% {
+		transform: scale(1.03) rotate(-2deg);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.p-lg {
+		transition: none;
+	}
+}

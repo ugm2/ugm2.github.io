@@ -66,7 +66,7 @@ const slides = [
 for (const [s, o] of slides) await make(s, o, { w: 1000, h: 1300, q: 80 });
 
 // --- project tile art (tile renders <= ~430px, 2x = 860) --------------------
-await make("guexit-tile.png", "tile-guexit.webp", {
+await make("guexit.png", "tile-guexit.webp", {
   w: 800,
   h: 800,
   fit: "cover",

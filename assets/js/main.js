@@ -1484,6 +1484,111 @@ if (root.classList.contains("tour")) {
 	logo.addEventListener("click", (e) => held && (e.preventDefault(), e.stopImmediatePropagation(), (held = false)));
 }
 
+// Project logos: Memento and Dekapad replay their apps' own logo animations (Memento's BrandLockup
+// dance, Dekapad's KnobArt replay — same curves and timings); Guexit fans its cards out.
+{
+	const ease3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+	const loop = (dur, frame) =>
+		new Promise((done) => {
+			const t0 = performance.now();
+			const tick = (now) => {
+				const e = (now - t0) / 1000;
+				frame(Math.min(e, dur));
+				e < dur ? requestAnimationFrame(tick) : done();
+			};
+			requestAnimationFrame(tick);
+		});
+	const restart = (el, cls) => {
+		el.classList.remove(cls);
+		void el.getBoundingClientRect();
+		el.classList.add(cls);
+	};
+
+	const memento = (svg) => {
+		const S = 52,
+			D = 1.3;
+		const bars = $$(".mm-bar", svg);
+		const slots = $$(".mm-slot", svg);
+		const rest = bars.map((b) => +b.dataset.h);
+		const g = $(".mm-bars", svg);
+		restart(svg, "pop");
+		g.setAttribute("filter", "url(#mm-glow)");
+		return loop(D, (e) => {
+			const env = e >= D ? 0 : Math.sin((Math.PI * e) / D);
+			rest.forEach((r, i) => {
+				const h = (r + env * (0.28 + 0.72 * (0.5 + 0.5 * Math.sin(e * 11 - i * 0.7)) - r)) * S;
+				bars[i].setAttribute("y", 50 - h / 2);
+				bars[i].setAttribute("height", h);
+				slots[i].setAttribute("y", 50 - h / 2 - 1.1);
+				slots[i].setAttribute("height", h + 2.2);
+			});
+		}).then(() => (g.removeAttribute("filter"), svg.classList.remove("pop")));
+	};
+
+	const dekapad = (svg) => {
+		const REST = 6,
+			RISE = 0.26,
+			END = 0.95;
+		const dots = $$(".dk-dot", svg);
+		const r0 = +dots[0].getAttribute("r");
+		const inds = $$(".dk-ind", svg);
+		const knurl = $(".dk-knurl", svg);
+		const warm = $(".dk-warm", svg);
+		const led = $(".dk-ledglow", svg);
+		const z = 0.42,
+			w = 17,
+			wd = w * Math.sqrt(1 - z * z);
+		const settle = (tau) =>
+			REST +
+			(10 - REST) * Math.exp(-z * w * tau) * (Math.cos(wd * tau) + (z / Math.sqrt(1 - z * z)) * Math.sin(wd * tau));
+		return loop(END, (r) => {
+			const done = r >= END;
+			const rising = r < RISE;
+			const pos = done ? REST : rising ? REST + (10 - REST) * ease3(r / RISE) : settle(r - RISE);
+			const flash = done || rising ? 0 : Math.exp(-(r - RISE) * 4);
+			const angle = 225 - pos * 27;
+			inds.forEach((g) => g.setAttribute("transform", `rotate(${-angle} 512 512)`));
+			knurl.setAttribute("transform", `rotate(${63 - angle} 512 512)`);
+			dots.forEach((d, j) => {
+				const lit = clamp((pos - j + 0.15) / 0.2, 0, 1);
+				const bump = rising ? Math.exp(-(((pos - j - 0.3) / 0.45) ** 2)) : 0;
+				d.setAttribute("opacity", lit);
+				d.setAttribute("r", r0 * (1 + 0.55 * bump));
+				if (Math.max(bump, 0.8 * flash) > 0.05 && lit > 0) d.setAttribute("filter", "url(#dk-glow)");
+				else d.removeAttribute("filter");
+			});
+			warm.setAttribute("opacity", flash);
+			led.setAttribute("opacity", 0.35 + 0.6 * flash);
+			led.setAttribute("r", 17 * (1.2 + 3 * flash));
+		});
+	};
+
+	const guexit = (svg) =>
+		new Promise((done) => {
+			restart(svg, "play");
+			$(".gx-g", svg).addEventListener("animationend", () => (svg.classList.remove("play"), done()), { once: true });
+		});
+
+	const anims = { "lg-memento": memento, "lg-dekapad": dekapad, "lg-guexit": guexit };
+	const busy = new WeakSet();
+	const play = (row) => {
+		const svg = $(".lg", row);
+		const run = svg && anims[[...svg.classList].find((c) => c in anims)];
+		if (RM || !run || busy.has(svg)) return;
+		busy.add(svg);
+		run(svg).finally(() => busy.delete(svg));
+	};
+	const rows = $$(".proj").filter((r) => $(".lg", r));
+	rows.forEach((r) => $(".p-lg", r).addEventListener("click", () => play(r)));
+	if (FINE) rows.forEach((r) => r.addEventListener("pointerenter", () => play(r)));
+	else {
+		const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && play(e.target)), {
+			rootMargin: "-30% 0px -30% 0px",
+		});
+		rows.forEach((r) => io.observe(r));
+	}
+}
+
 root.classList.add("m");
 if (!root.classList.contains("gl")) document.fonts.ready.then(() => setTimeout(snd.invite, 1800));
 addEventListener("load", () => root.classList.add("ld"), { once: true });
