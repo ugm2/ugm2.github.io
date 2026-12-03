@@ -73,7 +73,7 @@ await make("guexit.png", "tile-guexit.webp", {
   q: 76,
   flatten: true,
 });
-await make("neural_search.png", "tile-neural.webp", {
+await make("neural_search_tile.png", "tile-neural.webp", {
   w: 800,
   h: 800,
   fit: "cover",

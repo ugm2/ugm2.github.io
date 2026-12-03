@@ -1485,7 +1485,8 @@ if (root.classList.contains("tour")) {
 }
 
 // Project logos: Memento and Dekapad replay their apps' own logo animations (Memento's BrandLockup
-// dance, Dekapad's KnobArt replay — same curves and timings); Guexit fans its cards out.
+// dance, Dekapad's KnobArt replay — same curves and timings); Guexit fans its cards out; Neural Search
+// sends a signal through its network, like the app does while it searches.
 {
 	const ease3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 	const loop = (dur, frame) =>
@@ -1569,7 +1570,15 @@ if (root.classList.contains("tour")) {
 			$(".gx-g", svg).addEventListener("animationend", () => (svg.classList.remove("play"), done()), { once: true });
 		});
 
-	const anims = { "lg-memento": memento, "lg-dekapad": dekapad, "lg-guexit": guexit };
+	const neural = (svg) =>
+		new Promise((done) => {
+			restart(svg, "play");
+			$(".nsl-match", svg).addEventListener("animationend", () => (svg.classList.remove("play"), done()), {
+				once: true,
+			});
+		});
+
+	const anims = { "lg-memento": memento, "lg-dekapad": dekapad, "lg-guexit": guexit, "lg-neural": neural };
 	const busy = new WeakSet();
 	const play = (row) => {
 		const svg = $(".lg", row);

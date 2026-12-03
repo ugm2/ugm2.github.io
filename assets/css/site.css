@@ -3826,6 +3826,72 @@ a.avail:hover .ic {
 		transform: scale(1.03) rotate(-2deg);
 	}
 }
+/* Neural Search: the app's search animation, once: a signal crosses the network and lights up the match */
+.lg-neural .nsl-edge {
+	stroke: #a5b4fc;
+	stroke-opacity: 0.42;
+	stroke-width: 1.6;
+}
+.lg-neural .nsl-pulse {
+	stroke: url(#nsl-pulse);
+	stroke-width: 2.8;
+	stroke-linecap: round;
+	stroke-dasharray: 0.24 1.4;
+	stroke-dashoffset: 0.24;
+	opacity: 0;
+}
+.lg-neural .nsl-node {
+	fill: #e0e7ff;
+}
+.lg-neural .nsl-match {
+	fill: #34d399;
+}
+.lg-neural .nsl-node,
+.lg-neural .nsl-match {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.lg-neural.play .nsl-pulse {
+	animation: nsl-pulse 0.5s cubic-bezier(0.45, 0, 0.25, 1) var(--d) both;
+}
+.lg-neural.play .nsl-node {
+	animation: nsl-node 0.45s ease-out var(--d) both;
+}
+.lg-neural.play .nsl-match {
+	animation: nsl-match 0.75s var(--ease) 0.95s both;
+}
+@keyframes nsl-pulse {
+	0% {
+		stroke-dashoffset: 0.24;
+		opacity: 0;
+	}
+	12%,
+	88% {
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: -1;
+		opacity: 0;
+	}
+}
+@keyframes nsl-node {
+	30% {
+		transform: scale(1.45);
+		fill: #fff;
+	}
+}
+@keyframes nsl-match {
+	25% {
+		transform: scale(1.75);
+		fill: #6ee7b7;
+	}
+	55% {
+		transform: scale(0.92);
+	}
+	80% {
+		transform: scale(1.06);
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	.p-lg {
 		transition: none;
