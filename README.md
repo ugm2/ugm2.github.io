@@ -37,6 +37,8 @@ Google Fonts and three.js.
 index.html              the whole page
 404.html                not-found page (absolute asset paths, served at any depth)
 robots.txt, sitemap.xml
+evolverse/              Evolverse (iPhone game): its page and privacy policy, in English and Spanish
+app-ads.txt             who may sell Evolverse's ads (copied from its AdMob account)
 wrangler.jsonc          Cloudflare Worker config (static assets, custom domains)
 .assetsignore           repo-only files Cloudflare never uploads
 assets/css/site.css     tokens, riso print treatments, layout, mobile
